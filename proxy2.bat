@@ -1,44 +1,31 @@
 @echo off
 color 0A
-title My Batch Tool
-
-:MENU
+title Auto System Cleaner
 cls
 echo ========================================
-echo          Welcome to My Tool!
+echo    Cleaning system files, please wait...
 echo ========================================
 echo.
-echo   [1] Clean Temp Files
-echo   [2] System Info
-echo   [3] Check Internet (Ping)
-echo   [0] Exit
+
+:: 1. تنظيف %TEMP%
+del /q /f /s "%TEMP%\*" >nul 2>&1
+for /d %%p in ("%TEMP%\*.*") do rmdir "%%p" /s /q >nul 2>&1
+
+:: 2. تنظيف C:\Windows\Temp
+del /q /f /s "C:\Windows\Temp\*" >nul 2>&1
+for /d %%p in ("C:\Windows\Temp\*.*") do rmdir "%%p" /s /q >nul 2>&1
+
+:: 3. تنظيف Recent
+del /q /f /s "%APPDATA%\Microsoft\Windows\Recent\*" >nul 2>&1
+for /d %%p in ("%APPDATA%\Microsoft\Windows\Recent\*.*") do rmdir "%%p" /s /q >nul 2>&1
+
+:: 4. تنظيف Prefetch
+del /q /f /s "C:\Windows\Prefetch\*" >nul 2>&1
+for /d %%p in ("C:\Windows\Prefetch\*.*") do rmdir "%%p" /s /q >nul 2>&1
+
+cls
+echo ========================================
+echo      All Done! System is clean now.
+echo ========================================
 echo.
-set /p choice=Choose an option: 
-
-if "%choice%"=="1" goto OPTION1
-if "%choice%"=="2" goto OPTION2
-if "%choice%"=="3" goto OPTION3
-if "%choice%"=="0" exit
-goto MENU
-
-:OPTION1
-cls
-echo Cleaning temporary files...
-del /q /f /s %TEMP%\* >nul 2>&1
-echo Done!
 pause
-goto MENU
-
-:OPTION2
-cls
-echo Fetching System Info...
-systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"System Type"
-pause
-goto MENU
-
-:OPTION3
-cls
-echo Testing connection...
-ping 8.8.8.8
-pause
-goto MENU
