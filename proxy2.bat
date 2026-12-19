@@ -5,7 +5,7 @@ title My PowerShell Tool
 cls
 echo ========================================
 echo.
-echo        hhhhhhhhhhhhhhhhhhhhhh maachou hhhhhhhhhhhh
+echo         maachou
 echo.
 echo ========================================
 echo.
